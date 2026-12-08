@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f7f2;
+  --ink: #242720;
+  --muted: #575b50;
+  --line: #d9dcd2;
+  --accent: #414c37;
+  --surface: #efefe7;
+  --sans: "Instrument Sans", "Noto Sans TC", sans-serif;
+  --display: "Instrument Serif", "Noto Sans TC", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.75 var(--sans); }
+[hidden], body.lang-zh .en, body.lang-en .zh { display: none; }
+a { color: inherit; text-underline-offset: .26em; }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+header, main, footer { width: min(1320px, 92%); margin-inline: auto; }
+header { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; border-bottom: 1px solid var(--line); }
+nav, .actions, .choices { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
+nav a, .brand { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav { font-size: .85rem; }
+.brand { font-weight: 650; font-size: .95rem; letter-spacing: .09em; white-space: nowrap; }
+button, .button { display: inline-flex; cursor: pointer; color: inherit; background: transparent; border: 1px solid var(--line); padding: .68rem 1rem; text-decoration: none; font: 500 .85rem/1.4 var(--sans); }
+button:hover, .button:hover { border-color: var(--ink); }
+.primary { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.primary:hover { color: var(--paper); background: var(--accent); }
+section { padding: clamp(3rem, 8vw, 7rem) 0; border-bottom: 1px solid var(--line); }
+.hero, .feature { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem,5vw,6rem); align-items: center; }
+.hero { padding-block: clamp(2.5rem, 5vw, 5rem); }
+.hero-copy { padding-inline-start: clamp(0rem, 2vw, 2rem); }
+figure { margin: 0; }
+img { display: block; width: 100%; height: auto; }
+.hero img { aspect-ratio: 5 / 4; object-fit: cover; }
+.feature { grid-template-columns: minmax(0,1fr) minmax(0,.72fr); }
+.feature-media { grid-area: 1 / 1; }
+.feature img { aspect-ratio: 5 / 4; object-fit: contain; background: var(--surface); }
+h1,h2,h3 { margin: 0; font-weight: 500; line-height: 1.15; }
+h1 { font: 400 clamp(4rem,9vw,9.5rem)/.86 var(--display); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.65rem,3.5vw,3.05rem); letter-spacing: -.035em; }
+h2 .en { font: 400 clamp(2.5rem,5vw,5rem)/.95 var(--display); }
+h3 { font-size: clamp(1.05rem,2vw,1.35rem); }
+p,figcaption { color: var(--muted); }
+.hero p { max-width: 28rem; margin: 1.65rem 0; }
+.kicker { margin: 0 0 1rem; color: var(--accent); font-size: .78rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+figcaption { margin-top: .5rem; font-size: .78rem; }
+.actions { margin-top: 1.4rem; }
+.actions > a:not(.button) { font-size: .88rem; }
+.choices { gap: 0; margin-top: .6rem; }
+.choices button { border: 0; border-bottom: 1px solid var(--line); padding: .7rem .85rem; color: var(--muted); }
+.choices button[aria-pressed="true"] { border-bottom: 2px solid var(--ink); color: var(--ink); }
+.books { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem,4vw,4rem); margin-top: 1.6rem; }
+.books article { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.books h3 span[lang] { display: block; margin-top: .3rem; font: 400 1.45rem var(--display); }
+.about { max-width: 43rem; }
+footer { padding: 1.5rem 0 2rem; color: var(--muted); font-size: .83rem; }
+@media (max-width: 760px) {
+  header { align-items: flex-start; flex-direction: column; justify-content: center; gap: .4rem; padding-block: .85rem; }
+  nav { width: 100%; gap: .4rem .82rem; }
+  nav button { margin-inline-start: auto; padding: .4rem .65rem; }
+  .hero, .feature, .books { grid-template-columns: 1fr; }
+  .feature-media { grid-area: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

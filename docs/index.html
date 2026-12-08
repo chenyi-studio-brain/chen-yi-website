@@ -7,48 +7,8 @@
   <title>陳怡 CHEN YI｜Artist · Paintings for Living</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@300;400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root { color-scheme: light; --paper:#faf8f4; --ink:#272522; --soft:#635c51; --line:#ded7cc; --serif:"Cormorant Garamond","Noto Serif TC",serif; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--paper); color:var(--ink); font: 400 1rem/1.85 "Noto Serif TC",serif; }
-body.lang-zh .en, body.lang-en .zh { display:none; }
-a { color:inherit; text-underline-offset:.23em; }
-a:hover { color:#79501f; }
-a:focus-visible, button:focus-visible { outline:2px solid #79501f; outline-offset:4px; }
-header,main,footer { width:min(1120px,90%); margin:auto; }
-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line); }
-nav,.actions,.choices { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1rem; }
-nav a,.brand { text-decoration:none; }
-nav,button,.button { font: 500 .9rem/1.5 "Plus Jakarta Sans","Noto Serif TC",sans-serif; }
-button,.button { display:inline-flex; cursor:pointer; padding:.65rem .95rem; border:1px solid var(--ink); background:transparent; color:var(--ink); text-decoration:none; }
-button[aria-pressed="true"],.primary { background:var(--ink); color:var(--paper); }
-section { padding:clamp(2.5rem,7vw,5rem) 0; border-bottom:1px solid var(--line); }
-.hero,.feature { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(1.5rem,5vw,4.5rem); }
-figure { margin:0; }
-img { display:block; width:100%; height:auto; }
-.hero img { aspect-ratio:4/3; object-fit:cover; }
-.feature img { aspect-ratio:4/5; object-fit:contain; background:#eee9e1; }
-h1,h2,h3 { font-weight:500; margin:0 0 .55em; line-height:1.2; }
-h1 { font-family:var(--serif); font-size:clamp(3.6rem,8vw,7.1rem); letter-spacing:-.05em; }
-h2 { font-family:var(--serif); font-size:clamp(2rem,4vw,3.4rem); }
-h3 { font-size:1.35rem; }
-.kicker { color:#79501f; letter-spacing:.12em; margin:0 0 .8rem; }
-p,figcaption { color:var(--soft); }
-figcaption { font-size:.85rem; margin:.5rem 0 0; }
-.choices { margin:.8rem 0 0; }
-.books { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-.books article { padding:clamp(1rem,4vw,2rem); border:1px solid var(--line); }
-.about { max-width:48rem; }
-footer { padding:1.5rem 0 2rem; color:var(--soft); }
-@media(max-width:680px) {
- header { flex-wrap:wrap; }
- nav { gap:.45rem .8rem; }
- .hero,.feature,.books { grid-template-columns:1fr; }
-}
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body class="lang-zh">
 <header>
@@ -62,8 +22,7 @@ footer { padding:1.5rem 0 2rem; color:var(--soft); }
 </header>
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <div>
-      <p class="kicker">陳怡 CHEN YI</p>
+    <div class="hero-copy">
       <h1 id="hero-title" lang="en">Paintings<br>for Living</h1>
       <p class="zh">我只是一個喜歡畫畫和簡單生活的人。把日常裡喜歡的花、器皿和光畫下來，希望這些畫也能陪伴你的生活。</p>
       <p class="en">I love painting and living simply. I paint the flowers, vessels and light I notice in everyday life, hoping the paintings will find a place in yours.</p>
@@ -88,7 +47,7 @@ footer { padding:1.5rem 0 2rem; color:var(--soft); }
         <a href="https://portaly.cc/chenyichenyi"><span class="zh">我的 Portaly</span><span class="en">My Portaly</span></a>
       </div>
     </div>
-    <div>
+    <div class="feature-media">
       <figure>
         <img id="artwork-photo" src="images/original.webp" alt="藍色棋盤花卉原作實拍" loading="lazy">
       </figure>

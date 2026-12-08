@@ -1,1 +1,21 @@
-.doodle-page{margin:auto;width:min(1000px,90%);background:#faf8f4;color:#272522;font:1rem/1.8 serif}.doodle-page header{padding:1rem 0;border-bottom:1px solid #ded7cc}.doodle-page a{color:inherit}.doodle-page h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:500}.doodle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}.doodle-card{padding:1rem 0}.doodle-archive .doodle-card{padding:2rem 0;border-bottom:1px solid #ded7cc}.doodle-images{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}.doodle-images a{display:block;max-width:100%}.doodle-images img{display:block;max-width:100%;height:auto;max-height:36rem;object-fit:contain}.doodle-grid img{max-height:20rem}.doodle-card p{white-space:pre-wrap;margin:.4rem 0}.doodle-card time{font-size:.85rem;color:#635c51}@media(max-width:650px){.doodle-grid{grid-template-columns:1fr}.doodle-page{width:92%}}
+.diary-intro { padding-block: clamp(3rem,7vw,6rem); }
+.diary-intro h1 small { display: block; margin-top: .65em; font: 500 clamp(1.15rem,2.6vw,2rem)/1.2 var(--sans); letter-spacing: .02em; }
+.diary-intro p { margin: 1.25rem 0 0; }
+.dooles-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem 2rem; margin-bottom: 1.45rem; }
+.dooles-heading h2 { font: 400 clamp(3rem,6vw,5.6rem)/1 var(--display); }
+.dooles-heading h2 small { font: 500 clamp(1rem,2vw,1.35rem)/1.5 var(--sans); margin-inline-start: .7em; }
+.dooles-heading > a { font-size: .9rem; }
+.doodle-archive, .doodle-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(1rem,3vw,2.5rem); }
+.doodle-archive { align-items: start; }
+.doodle-card { min-width: 0; padding-block: 1rem 1.8rem; border-top: 1px solid var(--line); }
+.doodle-images { display: grid; gap: .55rem; }
+.doodle-images:empty { display: none; }
+.doodle-images a { display: block; background: var(--surface); }
+.doodle-images a:hover { outline: 1px solid var(--accent); }
+.doodle-images img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.doodle-images:has(a:nth-child(2)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.doodle-grid .doodle-images img { aspect-ratio: 4 / 3; }
+.doodle-card time { display: block; margin-top: .8rem; font-size: .75rem; color: var(--muted); }
+.doodle-card p { margin: .4rem 0 0; font-size: .92rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+@media (max-width: 900px) { .doodle-archive { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 580px) { .doodle-archive,.doodle-grid { grid-template-columns: minmax(0,1fr); } }

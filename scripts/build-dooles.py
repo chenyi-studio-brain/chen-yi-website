@@ -112,7 +112,13 @@ def main():
     homepage = ROOT / "index.html"
     recent = [post for post in cards if post[2]][:3]
     preview = "".join(card(post, "dooles/", True) for post in recent)
-    section = '<section id="dooles"><h2>Dooles｜隨手畫日記</h2><div class="doodle-grid">' + preview + '</div><a href="dooles/">看全部日記</a></section>'
+    section = (
+        '<section id="dooles" aria-labelledby="dooles-title">'
+        '<div class="dooles-heading"><h2 id="dooles-title"><span lang="en">Dooles</span>'
+        '<small class="zh">隨手畫日記</small></h2>'
+        '<a href="dooles/"><span class="zh">看全部日記 ↗</span><span class="en">View diary ↗</span></a></div>'
+        '<div class="doodle-grid">' + preview + '</div></section>'
+    )
     style = '<link rel="stylesheet" href="dooles/gallery.css">'
     source = homepage.read_text(encoding="utf-8")
     source = source.replace("</head>", style + "\n</head>")
