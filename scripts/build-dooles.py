@@ -36,7 +36,7 @@ def public_posts():
             if not permalink:
                 continue
             post_id = re.search(r"/post/(\d+)", permalink["href"])[1]
-            caption = article.select_one(".post-caption")
+            caption = article.select_one(".inside .content, .post-caption")
             yield post_id, permalink.get_text(strip=True), caption.get_text("\n", strip=True) if caption else "", [
                 image["src"] for image in article.select("img[src]") if media_url(image["src"])
             ]
@@ -84,7 +84,8 @@ def card(post, prefix="", preview=False):
         f'<a href="{prefix}{path}" aria-label="查看大圖"><img src="{prefix}{path}" alt="隨手畫日記" loading="lazy"></a>'
         for path in images
     )
-    return f'<article class="doodle-card"><div class="doodle-images">{pictures}</div><time>{html.escape(date)}</time><p>{html.escape(caption)}</p></article>'
+    note = f'<p>{html.escape(caption)}</p>' if caption else ''
+    return f'<article class="doodle-card"><div class="doodle-images">{pictures}</div><time>{html.escape(date)}</time>{note}</article>'
 
 def main():
     key = os.environ.get("TUMBLR_API_KEY")
