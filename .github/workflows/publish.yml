@@ -27,6 +27,9 @@ jobs:
           TUMBLR_API_KEY: ${{ secrets.TUMBLR_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: docs
       - uses: actions/deploy-pages@v4
         id: deploy
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
