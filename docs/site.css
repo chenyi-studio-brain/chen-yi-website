@@ -726,19 +726,7 @@ body.lang-en .hero-statement {
   }
 }
 
-.sold-label {
-  display: inline-flex;
-  align-items: center;
-  gap: .3em;
-  min-height: 2.5rem;
-  padding: .55rem .95rem;
-  background: #e6e5e2;
-  border: 1px solid #d7d6d2;
-  color: #353432;
-  font-size: .8rem;
-  font-weight: 600;
-  letter-spacing: .03em;
-}
+.sold-label { color: var(--ink-secondary); font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
 .sold-preview-note { padding: .75rem 1rem; border: 1px solid currentColor; margin: 0 0 1.5rem; font-size: .85rem; }
 .sold-preview-note a { margin-inline-start: .65rem; text-decoration: underline; }
 .sold-preview-note[hidden] { display: none; }
