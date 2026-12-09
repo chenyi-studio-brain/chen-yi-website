@@ -81,11 +81,16 @@ def card(post, prefix="", preview=False):
     if preview:
         images = images[:1]
     pictures = "".join(
-        f'<a href="{prefix}{path}" aria-label="查看大圖"><img src="{prefix}{path}" alt="隨手畫日記" loading="lazy"></a>'
-        for path in images
+        f'<a href="{prefix}{path}" aria-label="查看大圖"><img src="{prefix}{path}" alt="隨手畫日記" width="{width}" height="{height}" loading="lazy"></a>'
+        for path, width, height in images
     )
+    timestamp = f'<time>{html.escape(date)}</time>'
     note = f'<p>{html.escape(caption)}</p>' if caption else ''
-    return f'<article class="doodle-card"><div class="doodle-images">{pictures}</div><time>{html.escape(date)}</time>{note}</article>'
+    if caption and pictures and not preview:
+        note = f'<details><summary>{timestamp} · 讀日記</summary>{note}</details>'
+    else:
+        note = timestamp + note
+    return f'<article class="doodle-card"><div class="doodle-images">{pictures}</div>{note}</article>'
 
 def main():
     key = os.environ.get("TUMBLR_API_KEY")
@@ -105,7 +110,7 @@ def main():
                 image = ImageOps.exif_transpose(original).convert("RGB")
                 image.thumbnail((1400, 1400))
                 image.save(GALLERY / path, "WEBP", quality=85)
-            paths.append(path)
+            paths.append((path, image.width, image.height))
         cards.append((date, caption, paths))
     template = Path("scripts/dooles.html").read_text(encoding="utf-8")
     (GALLERY / "index.html").write_text(template.replace("<!-- ENTRIES -->", "".join(card(post) for post in cards)), encoding="utf-8")

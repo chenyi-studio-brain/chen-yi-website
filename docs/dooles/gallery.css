@@ -19,3 +19,25 @@
 .doodle-card p { margin: .4rem 0 0; font-size: .92rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 @media (max-width: 900px) { .doodle-archive { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 580px) { .doodle-archive,.doodle-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Keep the archive image-led while preserving the homepage previews. */
+.doodle-page { background: #fff; }
+.doodle-archive { --archive-space: clamp(1rem, 2.8vw, 3rem); gap: var(--archive-space); }
+.doodle-archive.is-masonry { grid-auto-rows: 1px; row-gap: 0; }
+.doodle-archive .doodle-card { border: 0; padding: 0 0 var(--archive-space); align-self: start; }
+.doodle-archive .doodle-images { position: relative; }
+.doodle-archive .doodle-images img { max-height: none; }
+.doodle-archive .is-carousel { display: block; }
+.doodle-archive .is-carousel > a[hidden] { display: none; }
+.doodle-controls { position: absolute; inset: .65rem auto auto .65rem; display: flex; align-items: center; color: #fff; background: #242720; }
+.doodle-controls output { padding-inline: .65rem; font-size: .8rem; white-space: nowrap; }
+.doodle-controls button { color: #fff; border: 0; padding: 0; display: grid; place-items: center; width: 44px; height: 44px; }
+.doodle-controls button:hover { background: #414c37; }
+.doodle-controls button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.doodle-card details { margin-top: .65rem; }
+.doodle-card summary { width: fit-content; cursor: pointer; font-size: .8rem; color: var(--muted); }
+.doodle-card summary time { display: inline; margin: 0; }
+@media (max-width: 580px) {
+  .doodle-archive.is-masonry { grid-auto-rows: auto; }
+  .doodle-archive .doodle-card { grid-row-end: auto !important; }
+}
