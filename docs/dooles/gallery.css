@@ -41,3 +41,6 @@
   .doodle-archive.is-masonry { grid-auto-rows: auto; }
   .doodle-archive .doodle-card { grid-row-end: auto !important; }
 }
+
+.doodle-page header { background: var(--paper); }
+.diary-intro { border-bottom: 1px solid var(--line); margin-bottom: clamp(1.25rem,3vw,2.75rem); }

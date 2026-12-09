@@ -39,11 +39,11 @@
   <section id="paintings" class="feature" aria-labelledby="paintings-title">
     <div>
       <p class="kicker" lang="en">Art Finds Home</p>
-      <h2 id="paintings-title"><span class="zh">藍色棋盤花卉</span><span class="en">Blue Checkerboard Florals</span></h2>
+      <h2 id="paintings-title"><span class="zh">藍格子裡的晴天</span><span class="en">A Sunny Day in Blue Checks</span></h2>
       <p class="zh">藍白棋盤格裡，一束藍花開在黃色背景上。想了解這件原作或詢問典藏，歡迎來信。</p>
       <p class="en">Blue flowers sit against a yellow ground framed by a blue-and-white checkerboard. Get in touch for details about the original.</p>
       <div class="actions">
-        <a id="artwork-link" class="button primary" href="mailto:eshow0207@gmail.com?subject=Art%20Finds%20Home%20-%20Blue%20Checkerboard%20Florals"><span class="zh">詢問這幅畫</span><span class="en">Ask about this painting</span></a>
+        <a class="button primary" href="https://portaly.cc/chenyichenyi/product/Ainz65SvY5qrEK3WVTkY"><span class="zh">到 Portaly 看作品 ↗</span><span class="en">View on Portaly ↗</span></a>
         <a href="https://portaly.cc/chenyichenyi"><span class="zh">我的 Portaly</span><span class="en">My Portaly</span></a>
       </div>
     </div>
@@ -56,6 +56,19 @@
         <button type="button" data-view="room" aria-pressed="false"><span class="zh">居家情境示意</span><span class="en">Room mockup</span></button>
       </div>
     </div>
+  </section>
+  <section class="feature feature-alt" aria-labelledby="love-title">
+    <div>
+      <h2 id="love-title"><span class="zh">把愛放進日常</span><span class="en">Love Every Day</span></h2>
+      <p class="zh">白花從酒紅色花壺裡探出頭。暖黃色的背景，像一束落進屋裡的陽光。</p>
+      <p class="en">White flowers peek out of a burgundy pitcher against a wash of warm yellow.</p>
+      <p class="art-spec"><span class="zh">壓克力原畫</span><span class="en">Original acrylic painting</span> · 22 × 27 cm</p>
+      <div class="actions"><a class="button primary" href="https://portaly.cc/chenyichenyi/product/WNlz22sUc6tIRxjJIzLy"><span class="zh">到 Portaly 看作品 ↗</span><span class="en">View on Portaly ↗</span></a></div>
+    </div>
+    <figure class="feature-media">
+      <img src="https://img.portaly.cc/PIPu-4BqVKec6WZ-NdnoH7q8kBs2kOghyWon83BWkME/rs:fill:640/q:75/aHR0cHM6Ly9maXJlYmFzZXN0b3JhZ2UuZ29vZ2xlYXBpcy5jb20vdjAvYi9wb3J0YWx5LWNhOWUxLmFwcHNwb3QuY29tL28vU2VnM1lmTHlQYU81bm5BdkhHNGUlMkZwcm9kdWN0cyUyRldObHoyMnNVYzZ0SVJ4akpJekx5JTJGaXRlbU1hcC5BUEZWeGpEUVhxQ2o1a3dTWGk5c00uaW1hZ2U_YWx0PW1lZGlhJnRva2VuPTFiZTgyZTA2LTI1NmItNDc5YS1hYzhjLWQ2ZDZhZDQyYTE0MQ" alt="把愛放進日常，白花與酒紅色花壺的居家情境示意" loading="lazy">
+      <figcaption><span class="zh">居家情境示意</span><span class="en">Room mockup</span></figcaption>
+    </figure>
   </section>
   <section id="picturebooks" aria-labelledby="books-title">
     <h2 id="books-title"><span class="zh">原創繪本</span><span class="en">Picturebooks</span></h2>
@@ -94,8 +107,7 @@
 <footer>© 2026 CHEN YI 陳怡</footer>
 <script>
   const painting = {
-    // Once the original is listed, paste its public Portaly product URL here.
-    productUrl: "",
+
     photos: {
       original: { src: "images/original.webp", zh: "藍色棋盤花卉原作實拍", en: "Original photograph of Blue Checkerboard Florals" },
       room: { src: "images/room.webp", zh: "藍色棋盤花卉畫的日光居家情境示意", en: "Daylit room mockup featuring Blue Checkerboard Florals" }
@@ -130,12 +142,6 @@
     updatePhoto();
   }));
 
-  if (/^https:\/\/portaly\.cc\/[^/?#]+\/[^/?#]+/i.test(painting.productUrl)) {
-    const link = document.getElementById("artwork-link");
-    link.href = painting.productUrl;
-    link.querySelector(".zh").textContent = "到 Portaly 購買";
-    link.querySelector(".en").textContent = "Buy on Portaly";
-  }
 </script>
 </body>
 </html>
