@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=7">
 </head>
 <body class="lang-zh">
   <header class="site-header">
@@ -60,6 +60,11 @@
         </a>
       </div>
 
+      <p id="sold-preview-note" class="sold-preview-note" hidden>
+        <span class="zh">已售樣式預覽（第 1、2 幅為模擬）</span>
+        <span class="en">Sold-state preview (first two paintings are examples)</span>
+        <a href="./#paintings"><span class="zh">返回正式畫廊</span><span class="en">Back to the live gallery</span></a>
+      </p>
       <div id="paintings-grid" class="artwork-grid-3col">
         <!-- Rendered by JS below; easy to add/edit artworks & multiple images -->
       </div>
@@ -307,11 +312,14 @@
 
     const grid = document.getElementById("paintings-grid");
     const languageButton = document.getElementById("language");
+    const soldPreview = new URLSearchParams(window.location.search).get("preview") === "sold";
+    document.getElementById("sold-preview-note").hidden = !soldPreview;
     let language = "zh";
 
     function renderArtworks() {
       grid.innerHTML = "";
       artworks.forEach((art, artIndex) => {
+        const isSold = art.sold === true || (soldPreview && artIndex < 2);
         let currentSlide = 0;
         const total = art.photos.length;
 
@@ -328,14 +336,7 @@
         img.alt = language === "zh" ? art.photos[0].altZh : art.photos[0].altEn;
         frame.appendChild(img);
 
-        // If 2 or more images: Top-left "1 / 3" badge + Prev/Next controls
-        let counterEl = null;
         if (total > 1) {
-          counterEl = document.createElement("span");
-          counterEl.className = "slide-counter";
-          counterEl.textContent = `1 / ${total}`;
-          frame.appendChild(counterEl);
-
           const nav = document.createElement("div");
           nav.className = "slide-nav";
           nav.innerHTML = `
@@ -349,7 +350,7 @@
             const photo = art.photos[currentSlide];
             img.src = photo.src;
             img.alt = language === "zh" ? photo.altZh : photo.altEn;
-            counterEl.textContent = `${currentSlide + 1} / ${total}`;
+
           };
 
           prevBtn.addEventListener("click", (e) => {
@@ -372,21 +373,20 @@
         meta.innerHTML = `
           <h3 class="artwork-title">
             <span class="zh">${art.titleZh}</span>
-            <span class="en">${art.titleEn}</span>
+            <span class="artwork-title-en en" lang="en">${art.titleEn}</span>
             <span class="artwork-title-en zh" lang="en">${art.titleEn}</span>
           </h3>
           <p class="artwork-specs">
             <span class="zh">${art.specZh}</span>
             <span class="en">${art.specEn}</span>
-            <br>
-            <span class="zh">NT$${art.price.toLocaleString("zh-TW")} 含運</span>
-            <span class="en">NT$${art.price.toLocaleString("en-US")} · Shipping included</span>
           </p>
           <div class="actions">
-            <a class="button primary" href="${art.productUrl}" target="_blank" rel="noopener">
-              <span class="zh">典藏購買</span>
-              <span class="en">Acquire</span>
-            </a>
+            ${isSold
+              ? '<span class="sold-label"><span class="zh">已典藏 · </span>Home Found ✓</span>'
+              : `<a class="button primary" href="${art.productUrl}" target="_blank" rel="noopener">
+                  <span class="zh">典藏購買</span>
+                  <span class="en">Acquire</span>
+                </a>`}
           </div>
         `;
 

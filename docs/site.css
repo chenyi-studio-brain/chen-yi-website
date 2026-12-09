@@ -402,22 +402,6 @@ body.lang-en .hero-statement {
 }
 
 /* Top-left dark counter badge (e.g. "1 / 3") matching reference screenshot */
-.slide-counter {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  background: rgba(17, 17, 17, 0.9);
-  color: #ffffff;
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  padding: 0.45rem 0.72rem;
-  line-height: 1;
-  pointer-events: none;
-}
-
 /* Subtle left/right image switch arrows on hover/tap */
 .slide-nav {
   position: absolute;
@@ -466,7 +450,7 @@ body.lang-en .hero-statement {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.08rem;
+  font-size: 0.9rem;
   color: var(--ink-secondary);
   margin-top: 0.1rem;
 }
@@ -741,3 +725,8 @@ body.lang-en .hero-statement {
     transition-duration: 0.01ms !important;
   }
 }
+
+.sold-label { color: var(--ink-secondary); font-size: .78rem; letter-spacing: .08em; }
+.sold-preview-note { padding: .75rem 1rem; border: 1px solid currentColor; margin: 0 0 1.5rem; font-size: .85rem; }
+.sold-preview-note a { margin-inline-start: .65rem; text-decoration: underline; }
+.sold-preview-note[hidden] { display: none; }
