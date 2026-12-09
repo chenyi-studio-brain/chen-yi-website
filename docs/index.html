@@ -3,145 +3,410 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="陳怡 Chen Yi 的藝術網站。探索 Paintings for Living 原作、原創繪本與畫作訂製。">
+  <meta name="description" content="陳怡 CHEN YI｜台灣藝術家。探索 Paintings for Living 原作典藏、原創繪本與隨手畫日記。">
   <title>陳怡 CHEN YI｜Artist · Paintings for Living</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=5">
 </head>
 <body class="lang-zh">
-<header>
-  <a class="brand" href="#top">CHEN YI 陳怡</a>
-  <nav aria-label="Main navigation">
-    <a href="#paintings"><span class="zh">畫作</span><span class="en">Paintings</span></a>
-    <a href="#picturebooks"><span class="zh">繪本</span><span class="en">Picturebooks</span></a>
-    <a href="#about"><span class="zh">關於</span><span class="en">About</span></a>
-    <button type="button" id="language" lang="en">English</button>
-  </nav>
-</header>
-<main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title" lang="en">Paintings<br>for Living</h1>
-      <p class="zh">我只是一個喜歡畫畫和簡單生活的人。把日常裡喜歡的花、器皿和光畫下來，希望這些畫也能陪伴你的生活。</p>
-      <p class="en">I love painting and living simply. I paint the flowers, vessels and light I notice in everyday life, hoping the paintings will find a place in yours.</p>
-      <div class="actions">
-        <a class="button primary" href="#paintings"><span class="zh">看原作</span><span class="en">View paintings</span></a>
-        <a href="#contact"><span class="zh">找我畫畫</span><span class="en">Commission a painting</span></a>
-      </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-en">CHEN YI</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-zh">陳怡</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#paintings"><span class="zh">畫作</span><span class="en">Paintings</span></a>
+        <a href="#picturebooks"><span class="zh">出版品</span><span class="en">Publications</span></a>
+        <a href="#about"><span class="zh">關於</span><span class="en">Biography</span></a>
+        <a href="https://designcase.chenyichenyi.com/" target="_blank" rel="noopener"><span class="zh">合作設計</span><span class="en">Design Cases</span></a>
+        <a href="#contact"><span class="zh">洽詢</span><span class="en">Inquiries</span></a>
+        <button type="button" id="language" class="lang-toggle" lang="en">EN</button>
+      </nav>
     </div>
-    <figure>
-      <img src="images/room.webp" alt="藍色棋盤花卉畫的日光居家情境示意">
-      <figcaption><span class="zh">居家情境示意</span><span class="en">Room mockup</span></figcaption>
-    </figure>
-  </section>
-  <section id="paintings" class="feature" aria-labelledby="paintings-title">
-    <div>
-      <p class="kicker" lang="en">Art Finds Home</p>
-      <h2 id="paintings-title"><span class="zh">藍格子裡的晴天</span><span class="en">A Sunny Day in Blue Checks</span></h2>
-      <p class="zh">藍白棋盤格裡，一束藍花開在黃色背景上。想了解這件原作或詢問典藏，歡迎來信。</p>
-      <p class="en">Blue flowers sit against a yellow ground framed by a blue-and-white checkerboard. Get in touch for details about the original.</p>
-      <div class="actions">
-        <a class="button primary" href="https://portaly.cc/chenyichenyi/product/Ainz65SvY5qrEK3WVTkY"><span class="zh">到 Portaly 看作品 ↗</span><span class="en">View on Portaly ↗</span></a>
-        <a href="https://portaly.cc/chenyichenyi"><span class="zh">我的 Portaly</span><span class="en">My Portaly</span></a>
-      </div>
-    </div>
-    <div class="feature-media">
-      <figure>
-        <img id="artwork-photo" src="images/original.webp" alt="藍色棋盤花卉原作實拍" loading="lazy">
-      </figure>
-      <div class="choices">
-        <button type="button" data-view="original" aria-pressed="true"><span class="zh">原作實拍</span><span class="en">Original photo</span></button>
-        <button type="button" data-view="room" aria-pressed="false"><span class="zh">居家情境示意</span><span class="en">Room mockup</span></button>
-      </div>
-    </div>
-  </section>
-  <section class="feature feature-alt" aria-labelledby="love-title">
-    <div>
-      <h2 id="love-title"><span class="zh">把愛放進日常</span><span class="en">Love Every Day</span></h2>
-      <p class="zh">白花從酒紅色花壺裡探出頭。暖黃色的背景，像一束落進屋裡的陽光。</p>
-      <p class="en">White flowers peek out of a burgundy pitcher against a wash of warm yellow.</p>
-      <p class="art-spec"><span class="zh">壓克力原畫</span><span class="en">Original acrylic painting</span> · 22 × 27 cm</p>
-      <div class="actions"><a class="button primary" href="https://portaly.cc/chenyichenyi/product/WNlz22sUc6tIRxjJIzLy"><span class="zh">到 Portaly 看作品 ↗</span><span class="en">View on Portaly ↗</span></a></div>
-    </div>
-    <figure class="feature-media">
-      <img src="https://img.portaly.cc/PIPu-4BqVKec6WZ-NdnoH7q8kBs2kOghyWon83BWkME/rs:fill:640/q:75/aHR0cHM6Ly9maXJlYmFzZXN0b3JhZ2UuZ29vZ2xlYXBpcy5jb20vdjAvYi9wb3J0YWx5LWNhOWUxLmFwcHNwb3QuY29tL28vU2VnM1lmTHlQYU81bm5BdkhHNGUlMkZwcm9kdWN0cyUyRldObHoyMnNVYzZ0SVJ4akpJekx5JTJGaXRlbU1hcC5BUEZWeGpEUVhxQ2o1a3dTWGk5c00uaW1hZ2U_YWx0PW1lZGlhJnRva2VuPTFiZTgyZTA2LTI1NmItNDc5YS1hYzhjLWQ2ZDZhZDQyYTE0MQ" alt="把愛放進日常，白花與酒紅色花壺的居家情境示意" loading="lazy">
-      <figcaption><span class="zh">居家情境示意</span><span class="en">Room mockup</span></figcaption>
-    </figure>
-  </section>
-  <section id="picturebooks" aria-labelledby="books-title">
-    <h2 id="books-title"><span class="zh">原創繪本</span><span class="en">Picturebooks</span></h2>
-    <div class="books">
-      <article>
-        <h3>《回家路上》<span lang="en">On the Way Home</span></h3>
-        <p class="zh">2026 新北市文學獎繪本組優選。從海外生活寫到回家的路，也寫人在途中慢慢找回的內在光。</p>
-        <p class="en">A 2026 New Taipei City Literary Award honoree in the picturebook category. A story about homecoming and the light we find along the way.</p>
-        <a href="https://onthewayhome.chenyichenyi.com/"><span class="zh">閱讀互動繪本</span><span class="en">Read the interactive picturebook</span></a>
-      </article>
-      <article>
-        <h3><span class="zh">《一個人的大道理》</span><span class="en">Eshow</span></h3>
-        <p class="zh">結合原創音樂與手繪圖像的互動繪本，獲 2012 年文化部電子書創作比賽平板類社會組首獎。</p>
-        <p class="en">An interactive picturebook combining original music and hand-drawn images. It won first prize in its division at Taiwan’s 2012 Ministry of Culture e-book competition.</p>
-      </article>
-    </div>
-  </section>
-  <section id="about" aria-labelledby="about-title">
-    <div class="about">
-      <h2 id="about-title"><span class="zh">關於陳怡</span><span class="en">About Chen Yi</span></h2>
-      <p class="zh">陳怡，台灣藝術家。創作從繪畫延伸至繪本、插畫與設計。畢業於元智大學資訊傳播所數位媒體設計組，並在台北阿波羅畫廊參與展覽視覺、影音紀錄與活動主持。</p>
-      <p class="en">Chen Yi is a Taiwanese artist working across painting, picturebooks, illustration and design. She studied digital media design at Yuan Ze University and contributes to exhibition visuals, video documentation and event hosting at Apollo Art Gallery in Taipei.</p>
-      <a href="https://design.chenyichenyi.com/"><span class="zh">看設計作品</span><span class="en">Design portfolio</span></a>
-    </div>
-  </section>
-  <section id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title"><span class="zh">訂製與合作</span><span class="en">Commissions & collaborations</span></h2>
-    <p class="zh">歡迎來信聊聊原作典藏、畫作訂製與繪本插畫合作。</p>
-    <p class="en">Get in touch about collecting an original, commissioning a painting or collaborating on illustration.</p>
-    <div class="actions">
-      <a class="button primary" href="mailto:eshow0207@gmail.com"><span class="zh">寫信給我</span><span class="en">Email me</span></a>
-      <a href="https://www.instagram.com/chenyishow_/">Instagram</a>
-    </div>
-  </section>
-</main>
-<footer>© 2026 CHEN YI 陳怡</footer>
-<script>
-  const painting = {
+  </header>
 
-    photos: {
-      original: { src: "images/original.webp", zh: "藍色棋盤花卉原作實拍", en: "Original photograph of Blue Checkerboard Florals" },
-      room: { src: "images/room.webp", zh: "藍色棋盤花卉畫的日光居家情境示意", en: "Daylit room mockup featuring Blue Checkerboard Florals" }
+  <main id="top">
+    <!-- 01. Pure Minimalist Typographic Hero -->
+    <section class="minimal-hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 id="hero-title" class="hero-title" lang="en">
+          Paintings<br><em>for</em> Living
+        </h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-statement zh">
+          我只是一個喜歡畫畫和簡單生活的人。把日常裡喜歡的花、器皿和光畫下來，希望這些畫也能安靜地陪伴你的生活。
+        </p>
+        <p class="hero-statement en">
+          I love painting and living simply. I paint the flowers, vessels, and quiet daylight I notice in everyday life, hoping these paintings will find a place in yours.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02. Paintings — 3-Column Gallery Grid -->
+    <section id="paintings" class="gallery-section" aria-labelledby="paintings-heading">
+      <div class="section-bar">
+        <h2 id="paintings-heading" class="section-title">
+          <span class="zh">畫作</span>
+          <span class="en">Paintings</span>
+          <span class="section-title-en zh" lang="en">PAINTINGS</span>
+        </h2>
+        <a class="gallery-link" href="https://portaly.cc/chenyichenyi" target="_blank" rel="noopener">
+          <span class="zh">前往 Portaly 完整展間 ↗</span>
+          <span class="en">Portaly Viewing Room ↗</span>
+        </a>
+      </div>
+
+      <div id="paintings-grid" class="artwork-grid-3col">
+        <!-- Rendered by JS below; easy to add/edit artworks & multiple images -->
+      </div>
+    </section>
+
+    <!-- Note: scripts/build-dooles.py injects <section id="dooles"> right before <section id="picturebooks" -->
+  <section id="picturebooks" class="gallery-section" aria-labelledby="books-title">
+      <div class="section-bar">
+        <h2 id="books-title" class="section-title">
+          <span class="zh">出版品與繪本</span>
+          <span class="en">Publications &amp; Picturebooks</span>
+          <span class="section-title-en zh" lang="en">PUBLICATIONS</span>
+        </h2>
+      </div>
+
+      <div class="publications-grid">
+        <article class="pub-item">
+          <div>
+            <span class="pub-year">2026 · NEW TAIPEI CITY LITERARY AWARD HONOREE</span>
+            <h3>
+              <span class="zh">《回家路上》</span>
+              <span class="en">On the Way Home</span>
+              <span class="zh" lang="en">On the Way Home</span>
+            </h3>
+            <p class="zh">
+              2026 新北市文學獎繪本組優選。從海外生活寫到回家的路，也寫人在途中慢慢找回的內在光。
+            </p>
+            <p class="en">
+              A 2026 New Taipei City Literary Award honoree in the picturebook category. A visual narrative about homecoming and the inner light found along the way.
+            </p>
+          </div>
+          <div>
+            <a class="gallery-link" href="https://onthewayhome.chenyichenyi.com/" target="_blank" rel="noopener">
+              <span class="zh">閱讀互動繪本 ↗</span>
+              <span class="en">Read Interactive Edition ↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="pub-item">
+          <div>
+            <span class="pub-year">MINISTRY OF CULTURE E-BOOK AWARD · 1ST PRIZE</span>
+            <h3>
+              <span class="zh">《一個人的大道理》</span>
+              <span class="en">Eshow</span>
+              <span class="zh" lang="en">Eshow</span>
+            </h3>
+            <p class="zh">
+              結合原創音樂與手繪圖像的互動繪本，獲文化部電子書創作比賽平板類社會組首獎。
+            </p>
+            <p class="en">
+              An interactive picturebook combining original music and hand-drawn imagery, awarded First Prize in Taiwan’s Ministry of Culture digital publishing competition.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. Biography -->
+    <section id="about" class="gallery-section" aria-labelledby="about-title">
+      <div class="bio-layout">
+        <div class="bio-side">
+          <h2 id="about-title" class="section-title">
+            <span class="zh">關於陳怡</span>
+            <span class="en">Biography</span>
+            <span class="section-title-en zh" lang="en">BIOGRAPHY</span>
+          </h2>
+          <div class="bio-name-block">
+            <strong style="color:var(--ink); font-weight:500;">陳怡 CHEN YI</strong><br>
+            Taipei, Taiwan
+          </div>
+        </div>
+
+        <div class="bio-content">
+          <p class="zh">
+            陳怡，台灣藝術家。創作橫跨繪畫、原創繪本、插畫與視覺設計。畢業於元智大學資訊傳播研究所數位媒體設計組，曾旅居海外並於杜拜與上海參與國際展覽。
+          </p>
+          <p class="zh">
+            現居台北大直，同時於台北阿波羅畫廊參與展覽視覺規劃、藝術家影音紀錄與活動主持，持續探索當代藝術與日常生活空間的對話。
+          </p>
+          <p class="en">
+            Chen Yi is a Taiwanese artist working across painting, picturebooks, illustration, and visual design. She holds an M.A. in Digital Media Design from Yuan Ze University and has exhibited internationally in Dubai and Shanghai.
+          </p>
+          <p class="en">
+            Based in Taipei, she also contributes to exhibition visuals, artist documentary films, and gallery talks at Apollo Art Gallery, bridging curatorial practice with intimate works made for everyday living.
+          </p>
+
+          <div class="cv-highlights">
+            <div>
+              <strong>EDUCATION</strong>
+              <span>元智大學資訊傳播研究所 數位媒體設計組</span>
+            </div>
+            <div>
+              <strong>GALLERY PRACTICE</strong>
+              <span>台北阿波羅畫廊 Apollo Art Gallery</span>
+            </div>
+          </div>
+
+          <div class="actions" style="margin-top:2rem;">
+            <a class="gallery-link" href="https://designcase.chenyichenyi.com/" target="_blank" rel="noopener">
+              <span class="zh">瀏覽合作設計案例 ↗</span>
+              <span class="en">View Design Cases ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Inquiries -->
+    <section id="contact" class="gallery-section" style="border-bottom: 0;" aria-labelledby="contact-title">
+      <div class="inquiry-box">
+        <div>
+          <h2 id="contact-title" class="section-title">
+            <span class="zh">作品洽詢與訂製</span>
+            <span class="en">Inquiries &amp; Commissions</span>
+          </h2>
+          <p class="zh">
+            歡迎來信洽詢原作典藏、私人空間畫作訂製，以及繪本與藝術插畫合作。
+          </p>
+          <p class="en">
+            For original artwork acquisitions, private commissions, or illustration collaborations, please get in touch.
+          </p>
+        </div>
+
+        <div class="inquiry-links">
+          <a class="button primary" href="mailto:eshow0207@gmail.com">
+            <span class="zh">來信洽詢 · eshow0207@gmail.com</span>
+            <span class="en">Email · eshow0207@gmail.com</span>
+          </a>
+          <a class="gallery-link" href="https://www.instagram.com/chenyishow_/" target="_blank" rel="noopener">
+            Instagram @chenyishow_ ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 CHEN YI 陳怡</span>
+    <span>PAINTINGS FOR LIVING · TAIPEI</span>
+  </footer>
+
+  <script>
+    /* ========================================================================
+       畫作資料陣列（支援單件作品放 1 張、2 張或 3 張以上圖片，自動顯示左上角 1 / 3 頁碼與切換）
+       後續在 Portaly 上架新作品時，只需在此陣列新增一筆物件即可自動排入三欄網格！
+       ======================================================================== */
+    const artworks = [
+      {
+        "titleZh": "藍格子裡的晴天",
+        "titleEn": "A Sunny Day in Blue Checks",
+        "specZh": "畫布壓克力 · 22 × 27 cm",
+        "specEn": "Acrylic on canvas · 22 × 27 cm",
+        "price": 5000,
+        "productUrl": "https://portaly.cc/chenyichenyi/product/Ainz65SvY5qrEK3WVTkY",
+        "photos": [
+          {
+            "src": "images/paintings/blue-checks-1.webp",
+            "altZh": "藍格子裡的晴天｜暖燈書架情境",
+            "altEn": "A Sunny Day in Blue Checks — Warm-lit bookshelf setting"
+          },
+          {
+            "src": "images/paintings/blue-checks-2.webp",
+            "altZh": "藍格子裡的晴天｜日間窗光與葉影情境",
+            "altEn": "A Sunny Day in Blue Checks — Daylit room with leaf shadows"
+          },
+          {
+            "src": "images/paintings/blue-checks-3.webp",
+            "altZh": "藍格子裡的晴天｜乾淨背景正面照",
+            "altEn": "A Sunny Day in Blue Checks — Front view against a neutral background"
+          }
+        ]
+      },
+      {
+        "titleZh": "把愛放進日常",
+        "titleEn": "Love Every Day",
+        "specZh": "壓克力原畫 · 22 × 27 cm",
+        "specEn": "Original acrylic painting · 22 × 27 cm",
+        "price": 5000,
+        "productUrl": "https://portaly.cc/chenyichenyi/product/WNlz22sUc6tIRxjJIzLy",
+        "photos": [
+          {
+            "src": "images/paintings/love-every-day-1.webp",
+            "altZh": "把愛放進日常｜窗光木櫃與玻璃造型燈情境",
+            "altEn": "Love Every Day — Daylit sideboard with a sculptural glass lamp"
+          },
+          {
+            "src": "images/paintings/love-every-day-2.webp",
+            "altZh": "把愛放進日常｜亞麻窗光客廳情境",
+            "altEn": "Love Every Day — Living room with linen-filtered light"
+          },
+          {
+            "src": "images/paintings/love-every-day-3.webp",
+            "altZh": "把愛放進日常｜乾淨背景微側角度商品照",
+            "altEn": "Love Every Day — Angled view against a neutral background"
+          }
+        ]
+      },
+      {
+        "titleZh": "一束花的好天氣",
+        "titleEn": "A Bouquet of Good Weather",
+        "specZh": "原畫 · 22 × 27 cm",
+        "specEn": "Original painting · 22 × 27 cm",
+        "price": 5000,
+        "productUrl": "https://portaly.cc/chenyichenyi/product/PsGvsq0zkpd6EaEdCEwo",
+        "photos": [
+          {
+            "src": "images/paintings/flowers-in-fine-weather-1.webp",
+            "altZh": "一束花的好天氣｜窗光木櫃情境",
+            "altEn": "A Bouquet of Good Weather — Daylit sideboard setting"
+          },
+          {
+            "src": "images/paintings/flowers-in-fine-weather-2.webp",
+            "altZh": "一束花的好天氣｜暖燈閱讀角情境",
+            "altEn": "A Bouquet of Good Weather — Warm-lit reading corner"
+          },
+          {
+            "src": "images/paintings/flowers-in-fine-weather-3.webp",
+            "altZh": "一束花的好天氣｜乾淨背景正面示意",
+            "altEn": "A Bouquet of Good Weather — Front view against a neutral background"
+          }
+        ]
+      },
+      {
+        "titleZh": "午後的小花",
+        "titleEn": "Afternoon Flowers",
+        "specZh": "畫布壓克力 · 2026 · 30 × 30 cm",
+        "specEn": "Acrylic on canvas · 2026 · 30 × 30 cm",
+        "price": 7500,
+        "productUrl": "https://portaly.cc/chenyichenyi/product/IlMrSSpYwLMPEHlYFXem",
+        "photos": [
+          {
+            "src": "images/paintings/afternoon-flowers-1.webp",
+            "altZh": "午後的小花｜日光客廳情境",
+            "altEn": "Afternoon Flowers — Sunlit living room setting"
+          },
+          {
+            "src": "images/paintings/afternoon-flowers-2.webp",
+            "altZh": "午後的小花｜木櫃擺設情境",
+            "altEn": "Afternoon Flowers — Sideboard setting"
+          }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("paintings-grid");
+    const languageButton = document.getElementById("language");
+    let language = "zh";
+
+    function renderArtworks() {
+      grid.innerHTML = "";
+      artworks.forEach((art, artIndex) => {
+        let currentSlide = 0;
+        const total = art.photos.length;
+
+        const card = document.createElement("article");
+        card.className = "artwork-card";
+
+        // Image Frame
+        const frame = document.createElement("div");
+        frame.className = "artwork-frame";
+
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.src = art.photos[0].src;
+        img.alt = language === "zh" ? art.photos[0].altZh : art.photos[0].altEn;
+        frame.appendChild(img);
+
+        // If 2 or more images: Top-left "1 / 3" badge + Prev/Next controls
+        let counterEl = null;
+        if (total > 1) {
+          counterEl = document.createElement("span");
+          counterEl.className = "slide-counter";
+          counterEl.textContent = `1 / ${total}`;
+          frame.appendChild(counterEl);
+
+          const nav = document.createElement("div");
+          nav.className = "slide-nav";
+          nav.innerHTML = `
+            <button type="button" aria-label="上一張">←</button>
+            <button type="button" aria-label="下一張">→</button>
+          `;
+          const [prevBtn, nextBtn] = nav.querySelectorAll("button");
+
+          const updateSlide = (nextIdx) => {
+            currentSlide = (nextIdx + total) % total;
+            const photo = art.photos[currentSlide];
+            img.src = photo.src;
+            img.alt = language === "zh" ? photo.altZh : photo.altEn;
+            counterEl.textContent = `${currentSlide + 1} / ${total}`;
+          };
+
+          prevBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            updateSlide(currentSlide - 1);
+          });
+          nextBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            updateSlide(currentSlide + 1);
+          });
+
+          // Clicking the image itself also advances to next photo when multi-image
+          frame.addEventListener("click", () => updateSlide(currentSlide + 1));
+          frame.appendChild(nav);
+        }
+
+        // Metadata below image: ONLY Title, Medium/Size, and "典藏購買" button
+        const meta = document.createElement("div");
+        meta.className = "artwork-meta";
+        meta.innerHTML = `
+          <h3 class="artwork-title">
+            <span class="zh">${art.titleZh}</span>
+            <span class="en">${art.titleEn}</span>
+            <span class="artwork-title-en zh" lang="en">${art.titleEn}</span>
+          </h3>
+          <p class="artwork-specs">
+            <span class="zh">${art.specZh}</span>
+            <span class="en">${art.specEn}</span>
+            <br>
+            <span class="zh">NT$${art.price.toLocaleString("zh-TW")} 含運</span>
+            <span class="en">NT$${art.price.toLocaleString("en-US")} · Shipping included</span>
+          </p>
+          <div class="actions">
+            <a class="button primary" href="${art.productUrl}" target="_blank" rel="noopener">
+              <span class="zh">典藏購買</span>
+              <span class="en">Acquire</span>
+            </a>
+          </div>
+        `;
+
+        card.appendChild(frame);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
     }
-  };
-  const languageButton = document.getElementById("language");
-  const photo = document.getElementById("artwork-photo");
-  const views = document.querySelectorAll("[data-view]");
-  let language = "zh";
-  let view = "original";
 
-  function updatePhoto() {
-    const selected = painting.photos[view];
-    photo.src = selected.src;
-    photo.alt = selected[language];
-  }
+    renderArtworks();
 
-  languageButton.addEventListener("click", () => {
-    language = language === "zh" ? "en" : "zh";
-    document.body.classList.toggle("lang-zh", language === "zh");
-    document.body.classList.toggle("lang-en", language === "en");
-    document.documentElement.lang = language === "zh" ? "zh-Hant" : "en";
-    languageButton.textContent = language === "zh" ? "English" : "中文";
-    languageButton.lang = language === "zh" ? "en" : "zh-Hant";
-    document.querySelector(".hero img").alt = painting.photos.room[language];
-    updatePhoto();
-  });
-
-  views.forEach(button => button.addEventListener("click", () => {
-    view = button.dataset.view;
-    views.forEach(choice => choice.setAttribute("aria-pressed", String(choice === button)));
-    updatePhoto();
-  }));
-
-</script>
+    languageButton.addEventListener("click", () => {
+      language = language === "zh" ? "en" : "zh";
+      document.body.classList.toggle("lang-zh", language === "zh");
+      document.body.classList.toggle("lang-en", language === "en");
+      document.documentElement.lang = language === "zh" ? "zh-Hant" : "en";
+      languageButton.textContent = language === "zh" ? "EN" : "繁中";
+      languageButton.lang = language === "zh" ? "en" : "zh-Hant";
+      renderArtworks();
+    });
+  </script>
 </body>
 </html>

@@ -118,17 +118,17 @@ def main():
     recent = [post for post in cards if post[2]][:3]
     preview = "".join(card(post, "dooles/", True) for post in recent)
     section = (
-        '<section id="dooles" aria-labelledby="dooles-title">'
+        '  <section id="dooles" aria-labelledby="dooles-title">'
         '<div class="dooles-heading"><h2 id="dooles-title"><span lang="en">Dooles</span>'
         '<small class="zh">隨手畫日記</small></h2>'
         '<a href="dooles/"><span class="zh">看全部日記 ↗</span><span class="en">View diary ↗</span></a></div>'
         '<div class="doodle-grid">' + preview + '</div></section>'
     )
-    style = '<link rel="stylesheet" href="dooles/gallery.css">'
+    style = '  <link rel="stylesheet" href="dooles/gallery.css?v=5">'
     source = homepage.read_text(encoding="utf-8")
     source = source.replace("</head>", style + "\n</head>")
     source = source.replace('  <section id="picturebooks"', section + '\n  <section id="picturebooks"', 1)
-    source = source.replace('<a href="#about">', "<a href=\"dooles/\"><span class=\"zh\">隨手畫日記</span><span class=\"en\">Dooles</span></a>" + '\n    <a href="#about">', 1)
+    source = source.replace('<a href="#picturebooks">', '<a href="dooles/"><span class="zh">隨手畫日記</span><span class="en">Dooles</span></a>\n        <a href="#picturebooks">', 1)
     homepage.write_text(source, encoding="utf-8")
     print(f"Built {len(cards)} entries with {sum(len(post[2]) for post in cards)} images.")
 
