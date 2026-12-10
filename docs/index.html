@@ -70,6 +70,40 @@
       </div>
     </section>
 
+    <section id="color-commissions" class="gallery-section" aria-labelledby="color-commissions-heading">
+      <div class="section-bar">
+        <h2 id="color-commissions-heading" class="section-title">
+          <span class="zh">配色訂製</span>
+          <span class="en">Color Commissions</span>
+          <span class="section-title-en zh" lang="en">COLOR COMMISSIONS</span>
+        </h2>
+      </div>
+      <div class="inquiry-box">
+        <div id="blue-checks-reference"></div>
+        <div>
+          <h3 class="artwork-title">
+            <span class="zh">藍格子裡的晴天｜配色訂製</span>
+            <span class="artwork-title-en en" lang="en">A Sunny Day in Blue Checks · Custom Colors</span>
+            <span class="artwork-title-en zh" lang="en">A Sunny Day in Blue Checks · Custom Colors</span>
+          </h3>
+          <p class="artwork-specs">
+            <span class="zh">畫布壓克力 · 22 × 27 cm</span>
+            <span class="en">Acrylic on canvas · 22 × 27 cm</span>
+          </p>
+          <p class="zh">喜歡這幅畫的構圖，也可以把它畫成適合你家的顏色。告訴我想要的主色，或附一張房間照片、色票作參考。我會保留格子和花的構圖，為你重新手繪一幅。每一幅的筆觸和色彩都會有一點不同。</p>
+          <p class="en">Love the composition? Choose a main color that feels at home in your space. You’re welcome to share a room photo or color swatch. I’ll keep the checks and flowers and paint a new piece by hand, with its own colors and brushwork.</p>
+          <p class="zh">請留下可聯絡的 Email。訂單與配色確認後，預計 <strong>7–14 個工作天完成並寄出</strong>，配送時間另計。</p>
+          <p class="en">Please leave an email address where I can reach you. Once we confirm your order and colors, I expect to finish and ship in <strong>7–14 business days</strong>. Delivery time is additional.</p>
+          <div class="actions">
+            <a class="button primary" href="mailto:eshow0207@gmail.com?subject=%E8%97%8D%E6%A0%BC%E5%AD%90%E8%A3%A1%E7%9A%84%E6%99%B4%E5%A4%A9%20%7C%20%E9%85%8D%E8%89%B2%E8%A8%82%E8%A3%BD">
+              <span class="zh">洽詢配色訂製</span>
+              <span class="en">Ask About Custom Colors</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Note: scripts/build-dooles.py injects <section id="dooles"> right before <section id="picturebooks" -->
   <section id="picturebooks" class="gallery-section" aria-labelledby="books-title">
       <div class="section-bar">
@@ -213,11 +247,11 @@
       {
         "titleZh": "藍格子裡的晴天",
         "sold": true,
+        "commissionReference": true,
         "titleEn": "A Sunny Day in Blue Checks",
         "specZh": "畫布壓克力 · 22 × 27 cm",
         "specEn": "Acrylic on canvas · 22 × 27 cm",
         "price": 5000,
-        "productUrl": "https://portaly.cc/chenyichenyi/product/Ainz65SvY5qrEK3WVTkY",
         "photos": [
           {
             "src": "images/paintings/blue-checks-1.webp",
@@ -352,56 +386,73 @@
     document.getElementById("sold-preview-note").hidden = !soldPreview;
     let language = "zh";
 
+    function createArtworkFrame(art, reference = false) {
+      let currentSlide = 0;
+      const total = art.photos.length;
+      // Image Frame
+      const frame = document.createElement("div");
+      frame.className = "artwork-frame";
+
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.src = art.photos[0].src;
+      const alt = (photo) => (reference ? (language === "zh" ? "已典藏原作，構圖參考：" : "Collected original, composition reference: ") : "") + (language === "zh" ? photo.altZh : photo.altEn);
+      img.alt = alt(art.photos[0]);
+      frame.appendChild(img);
+
+      if (total > 1) {
+        const nav = document.createElement("div");
+        nav.className = "slide-nav";
+        nav.innerHTML = `
+          <button type="button" aria-label="${language === "zh" ? "上一張" : "Previous image"}">←</button>
+          <button type="button" aria-label="${language === "zh" ? "下一張" : "Next image"}">→</button>
+        `;
+        const [prevBtn, nextBtn] = nav.querySelectorAll("button");
+
+        const updateSlide = (nextIdx) => {
+          currentSlide = (nextIdx + total) % total;
+          const photo = art.photos[currentSlide];
+          img.src = photo.src;
+          img.alt = alt(photo);
+        };
+
+        prevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          updateSlide(currentSlide - 1);
+        });
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          updateSlide(currentSlide + 1);
+        });
+
+        // Clicking the image itself also advances to next photo when multi-image
+        frame.addEventListener("click", () => updateSlide(currentSlide + 1));
+        frame.appendChild(nav);
+      }
+
+      return frame;
+    }
+
+    function renderCommissionReference() {
+      const reference = document.getElementById("blue-checks-reference");
+      const original = artworks.find((art) => art.commissionReference === true);
+      if (!original) return;
+      const caption = document.createElement("p");
+      caption.className = "artwork-specs";
+      caption.textContent = language === "zh"
+        ? "構圖參考｜照片為已典藏原作"
+        : "Composition reference · the original has been collected";
+      reference.replaceChildren(createArtworkFrame(original, true), caption);
+    }
+
     function renderArtworks() {
       grid.innerHTML = "";
       artworks.forEach((art, artIndex) => {
         const isSold = art.sold === true || (soldPreview && artIndex < 2);
-        let currentSlide = 0;
-        const total = art.photos.length;
-
         const card = document.createElement("article");
         card.className = "artwork-card";
 
-        // Image Frame
-        const frame = document.createElement("div");
-        frame.className = "artwork-frame";
-
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.src = art.photos[0].src;
-        img.alt = language === "zh" ? art.photos[0].altZh : art.photos[0].altEn;
-        frame.appendChild(img);
-
-        if (total > 1) {
-          const nav = document.createElement("div");
-          nav.className = "slide-nav";
-          nav.innerHTML = `
-            <button type="button" aria-label="上一張">←</button>
-            <button type="button" aria-label="下一張">→</button>
-          `;
-          const [prevBtn, nextBtn] = nav.querySelectorAll("button");
-
-          const updateSlide = (nextIdx) => {
-            currentSlide = (nextIdx + total) % total;
-            const photo = art.photos[currentSlide];
-            img.src = photo.src;
-            img.alt = language === "zh" ? photo.altZh : photo.altEn;
-
-          };
-
-          prevBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            updateSlide(currentSlide - 1);
-          });
-          nextBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            updateSlide(currentSlide + 1);
-          });
-
-          // Clicking the image itself also advances to next photo when multi-image
-          frame.addEventListener("click", () => updateSlide(currentSlide + 1));
-          frame.appendChild(nav);
-        }
+        const frame = createArtworkFrame(art);
 
         // Metadata below image: ONLY Title, Medium/Size, and "典藏購買" button
         const meta = document.createElement("div");
@@ -433,6 +484,7 @@
     }
 
     renderArtworks();
+    renderCommissionReference();
 
     languageButton.addEventListener("click", () => {
       language = language === "zh" ? "en" : "zh";
@@ -442,6 +494,7 @@
       languageButton.textContent = language === "zh" ? "EN" : "繁中";
       languageButton.lang = language === "zh" ? "en" : "zh-Hant";
       renderArtworks();
+      renderCommissionReference();
     });
   </script>
 </body>
