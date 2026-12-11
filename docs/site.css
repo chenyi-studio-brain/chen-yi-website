@@ -730,3 +730,9 @@ body.lang-en .hero-statement {
 .sold-preview-note { padding: .75rem 1rem; border: 1px solid currentColor; margin: 0 0 1.5rem; font-size: .85rem; }
 .sold-preview-note a { margin-inline-start: .65rem; text-decoration: underline; }
 .sold-preview-note[hidden] { display: none; }
+
+.artwork-grid-paired { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.artwork-grid-paired > [id] { scroll-margin-top: var(--nav-offset); }
+@media (max-width: 560px) {
+  .artwork-grid-paired { grid-template-columns: minmax(0, 1fr); }
+}
