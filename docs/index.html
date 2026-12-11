@@ -9,6 +9,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=10">
+  <style>
+    /* Crop the white mat and shadow baked into this book-cover image. */
+    .book-cover-crop {
+      aspect-ratio: 1028 / 1105;
+      background: transparent;
+      cursor: default;
+    }
+
+    .artwork-frame.book-cover-crop img {
+      position: absolute;
+      top: -2.72%;
+      left: -6.81%;
+      width: 113.23%;
+      max-width: none;
+      height: auto;
+      aspect-ratio: auto;
+      transform: none;
+    }
+  </style>
 </head>
 <body class="lang-zh">
   <header class="site-header">
@@ -142,7 +161,7 @@
 
       <div class="artwork-grid-3col artwork-grid-paired">
         <article class="artwork-card">
-          <div class="artwork-frame is-contain"><img src="images/books/on-the-way-home.webp" alt="《回家路上》紙本書封" loading="lazy"></div>
+          <div class="artwork-frame book-cover-crop"><img src="images/books/on-the-way-home.webp" alt="《回家路上》紙本書封" loading="lazy"></div>
           <div class="artwork-meta">
             <span class="pub-year">2026 · NEW TAIPEI CITY LITERARY AWARD HONOREE</span>
             <h3 class="artwork-title">
