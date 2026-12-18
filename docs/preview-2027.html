@@ -55,7 +55,43 @@
   <style>
     #color-commissions .artwork-frame img { aspect-ratio: 1; object-fit: contain; }
     #color-commissions .artwork-frame img:hover { transform: none; }
-    #color-commissions .slide-nav { position: static; display: flex; justify-content: end; }
+    #color-commissions .commission-carousel .slide-nav {
+      position: absolute;
+      inset: 50% .5rem auto;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      background: transparent;
+      pointer-events: none;
+    }
+    #color-commissions .commission-carousel .slide-nav button {
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #000;
+      pointer-events: auto;
+    }
+    .commission-dots { display: flex; justify-content: center; margin-top: .35rem; }
+    .commission-dots button {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .commission-dots button::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border: 1px solid #000;
+      border-radius: 50%;
+    }
+    .commission-dots button[aria-current="true"]::before { background: #000; }
     .commission-flow { max-width: 44rem; line-height: 1.85; }
     .workshop-photo img { width: 100%; max-height: 32rem; object-fit: contain; }
   </style>
@@ -99,7 +135,7 @@
         </div>
       </div>
       <div class="hero-painting">
-        <img src="images/paintings/blue-checks-1.webp" alt="藍格子裡的晴天｜暖燈書架" fetchpriority="high">
+        <img src="images/paintings/afternoon-flowers-1.webp" alt="午後的小花｜日光客廳情境" fetchpriority="high">
       </div>
     </section>
 
@@ -210,9 +246,10 @@
         <h2 id="painting-class-heading" class="section-title"><span class="zh">壓克力配色繪畫課</span><span class="en">Acrylic Painting and Color Workshop</span></h2>
       </div>
       <p class="artwork-specs"><span class="zh">3 小時 · NT$3,500 · 材料全由陳怡準備</span><span class="en">3 hours · NT$3,500 · All materials provided</span></p>
-      <p class="zh">從《藍格子裡的晴天》或《把愛放進日常》選一個構圖，<br>
-        跟陳怡練習選色、調色，再用壓克力畫出自己獨創版本。可先email或私訊我安排上課時間與付款。</p>
-      <p class="en">Choose either A Sunny Day in Blue Checks or Love Every Day, then practice choosing and mixing colors with Chen Yi as you paint your own version in acrylic. Email or message me first to arrange a time and payment.</p>
+      <p class="zh">從《藍格子裡的晴天》或《把愛放進日常》或任何你喜歡的畫面選構圖，<br>
+        跟我練習選色、調色，再用壓克力畫出自己獨創版本。<br>
+        請先email或私訊我安排繪畫時間與付款。</p>
+      <p class="en">Choose A Sunny Day in Blue Checks, Love Every Day, or any scene you like, then practice choosing and mixing colors with Chen Yi as you paint your own version in acrylic. <br>Please email or message me first to arrange a painting time and payment.</p>
       <p class="zh">地點在捷運大直站附近，確認上課後會回覆詳細地址。</p>
       <p class="en">Near Dazhi MRT Station. The exact address will be shared once the lesson is confirmed.</p>
       <div class="actions"><a class="button primary" href="https://portaly.cc/chenyichenyi/product/CSVZK7xEN798tc7Rew0L" target="_blank" rel="noopener"><span class="zh">線上付款</span><span class="en">Pay Online</span></a></div>
@@ -514,7 +551,7 @@
     document.getElementById("sold-preview-note").hidden = !soldPreview;
     let language = "zh";
 
-    function createArtworkFrame(art, reference = false) {
+    function createArtworkFrame(art, withPagination = false) {
       let currentSlide = 0;
       const total = art.photos.length;
       // Image Frame
@@ -524,10 +561,11 @@
       const img = document.createElement("img");
       img.loading = "lazy";
       img.src = art.photos[0].src;
-      const alt = (photo) => (reference ? (language === "zh" ? "已典藏原作，構圖參考：" : "Collected original, composition reference: ") : "") + (language === "zh" ? photo.altZh : photo.altEn);
+      const alt = (photo) => language === "zh" ? photo.altZh : photo.altEn;
       img.alt = alt(art.photos[0]);
       frame.appendChild(img);
 
+      const dotButtons = [];
       if (total > 1) {
         const nav = document.createElement("div");
         nav.className = "slide-nav";
@@ -542,6 +580,7 @@
           const photo = art.photos[currentSlide];
           img.src = photo.src;
           img.alt = alt(photo);
+          dotButtons.forEach((dot, index) => dot.setAttribute("aria-current", String(index === currentSlide)));
         };
 
         prevBtn.addEventListener("click", (e) => {
@@ -556,6 +595,24 @@
         // Clicking the image itself also advances to next photo when multi-image
         frame.addEventListener("click", () => updateSlide(currentSlide + 1));
         frame.appendChild(nav);
+
+        if (withPagination) {
+          const carousel = document.createElement("div");
+          carousel.className = "commission-carousel";
+          const dots = document.createElement("div");
+          dots.className = "commission-dots";
+          for (let index = 0; index < total; index++) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", language === "zh" ? "第 " + (index + 1) + " 張" : "Image " + (index + 1));
+            dot.addEventListener("click", () => updateSlide(index));
+            dots.appendChild(dot);
+            dotButtons.push(dot);
+          }
+          updateSlide(0);
+          carousel.append(frame, dots);
+          return carousel;
+        }
       }
 
       return frame;
@@ -591,7 +648,7 @@
         const samples = commissionSlides[reference.dataset.commissionReference];
         const cover = samples.at(-1);
         const photos = [cover, ...samples.slice(0, -1), ...original.photos];
-        reference.replaceChildren(createArtworkFrame({ ...original, photos }));
+        reference.replaceChildren(createArtworkFrame({ ...original, photos }, true));
       });
     }
 
@@ -644,7 +701,7 @@
       document.documentElement.lang = language === "zh" ? "zh-Hant" : "en";
       languageButton.textContent = language === "zh" ? "EN" : "繁中";
       languageButton.lang = language === "zh" ? "en" : "zh-Hant";
-      document.querySelector(".hero-painting img").alt = language === "zh" ? "藍格子裡的晴天｜暖燈書架" : "A Sunny Day in Blue Checks — Warm-lit bookshelf";
+      document.querySelector(".hero-painting img").alt = language === "zh" ? "午後的小花｜日光客廳情境" : "Afternoon Flowers — Sunlit living room setting";
       renderArtworks();
       renderCommissionReferences();
     });
