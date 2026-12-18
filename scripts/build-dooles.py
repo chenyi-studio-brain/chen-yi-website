@@ -127,7 +127,7 @@ def main():
     style = '  <link rel="stylesheet" href="doodles/gallery.css?v=6">'
     source = homepage.read_text(encoding="utf-8")
     source = source.replace("</head>", style + "\n</head>")
-    source = source.replace('  <section id="picturebooks"', section + '\n  <section id="picturebooks"', 1)
+    source = source.replace('    <section id="contact"', section + '\n    <section id="contact"', 1)
     homepage.write_text(source, encoding="utf-8")
     print(f"Built {len(cards)} entries with {sum(len(post[2]) for post in cards)} images.")
 
