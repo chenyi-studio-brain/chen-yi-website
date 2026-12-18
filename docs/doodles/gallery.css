@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Dooles / Visual Sketchbook Archive — Gallery White-Cube Edition
+   ========================================================================== */
+
+.diary-intro {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.diary-intro h1 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.diary-intro h1 small {
+  display: inline-block;
+  margin-inline-start: 0.85rem;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.diary-intro p {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  font-size: 0.94rem;
+  line-height: 1.9;
+  color: var(--ink-secondary);
+}
+
+/* Homepage Dooles Preview Section */
+#dooles {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.dooles-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.dooles-heading h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.dooles-heading h2 small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-inline-start: 0.75rem;
+}
+
+.dooles-heading > a {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.2rem;
+}
+
+.dooles-heading > a:hover {
+  color: var(--muted);
+  border-bottom-color: var(--muted);
+}
+
+/* 3-Column Gallery Grid & Masonry */
+.doodle-archive,
+.doodle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.doodle-archive {
+  align-items: start;
+  --archive-space: clamp(2rem, 3.5vw, 3.5rem);
+  gap: var(--archive-space);
+}
+
+.doodle-archive.is-masonry {
+  grid-auto-rows: 1px;
+  row-gap: 0;
+}
+
+.doodle-card {
+  min-width: 0;
+  padding-bottom: 1.5rem;
+}
+
+.doodle-archive .doodle-card {
+  padding: 0 0 var(--archive-space);
+  align-self: start;
+}
+
+.doodle-images {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.doodle-images:empty {
+  display: none;
+}
+
+.doodle-images a {
+  display: block;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.doodle-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32rem;
+  object-fit: contain;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doodle-images a:hover img {
+  transform: scale(1.02);
+}
+
+.doodle-images:has(a:nth-child(2)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.doodle-grid .doodle-images img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.doodle-archive .doodle-images img {
+  max-height: none;
+}
+
+/* Multi-image Carousel Controls (Top-Left Dark Badge Style) */
+.doodle-archive .is-carousel {
+  display: block;
+}
+
+.doodle-archive .is-carousel > a[hidden] {
+  display: none;
+}
+
+.doodle-controls {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  background: rgba(17, 17, 17, 0.9);
+}
+
+.doodle-controls output {
+  padding-inline: 0.72rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.doodle-controls button {
+  color: #ffffff;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+
+.doodle-controls button:hover {
+  background: #333333;
+}
+
+.doodle-controls button:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: -3px;
+}
+
+.doodle-card time {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.doodle-card p {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.doodle-card details {
+  margin-top: 0.85rem;
+}
+
+.doodle-card summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.doodle-card summary:hover {
+  color: var(--ink);
+}
+
+.doodle-card summary time {
+  display: inline;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .doodle-archive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .doodle-archive,
+  .doodle-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doodle-archive.is-masonry {
+    grid-auto-rows: auto;
+  }
+  .doodle-archive .doodle-card {
+    grid-row-end: auto !important;
+  }
+}
+
+/* Keep the archive image-led, with one control column for each photo set. */
+.doodle-page { background: #fff; }
+.doodle-archive { --archive-space: clamp(1.05rem, 3.2vw, 3.25rem); }
+.doodle-archive .doodle-controls {
+  display: grid;
+  grid-template-columns: minmax(2.75rem, auto);
+  justify-items: stretch;
+  background: #171717;
+}
+.doodle-archive .doodle-controls output {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding-inline: .55rem;
+  letter-spacing: .02em;
+}
+.doodle-archive .doodle-controls button {
+  width: 100%;
+  height: 2.75rem;
+  border-left: 0;
+  border-top: 1px solid rgb(255 255 255 / 24%);
+}
