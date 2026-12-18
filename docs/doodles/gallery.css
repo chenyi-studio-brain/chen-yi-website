@@ -151,16 +151,17 @@
 }
 
 /* Multi-image Carousel Controls (Top-Left Dark Badge Style) */
-.doodle-archive .is-carousel {
+.doodle-images.is-carousel {
   display: block;
 }
 
-.doodle-archive .is-carousel > a[hidden] {
+.doodle-images.is-carousel > a[hidden] {
   display: none;
 }
 
 .doodle-controls {
   position: absolute;
+  z-index: 1;
   inset: 0 auto auto 0;
   display: flex;
   align-items: center;
@@ -258,20 +259,20 @@
 /* Keep the archive image-led, with one control column for each photo set. */
 .doodle-page { background: #fff; }
 .doodle-archive { --archive-space: clamp(1.05rem, 3.2vw, 3.25rem); }
-.doodle-archive .doodle-controls {
+.doodle-images .doodle-controls {
   display: grid;
   grid-template-columns: minmax(2.75rem, auto);
   justify-items: stretch;
   background: #171717;
 }
-.doodle-archive .doodle-controls output {
+.doodle-images .doodle-controls output {
   display: grid;
   place-items: center;
   min-height: 2.75rem;
   padding-inline: .55rem;
   letter-spacing: .02em;
 }
-.doodle-archive .doodle-controls button {
+.doodle-images .doodle-controls button {
   width: 100%;
   height: 2.75rem;
   border-left: 0;

@@ -78,8 +78,6 @@ def api_posts(key):
 
 def card(post, prefix="", preview=False):
     date, caption, images = post
-    if preview:
-        images = images[:1]
     pictures = "".join(
         f'<a href="{prefix}{path}" aria-label="查看大圖"><img src="{prefix}{path}" alt="隨手畫日記" width="{width}" height="{height}" loading="lazy"></a>'
         for path, width, height in images
@@ -124,9 +122,10 @@ def main():
         '<a href="doodles/"><span class="zh">看全部日記 ↗</span><span class="en">View diary ↗</span></a></div>'
         '<div class="doodle-grid">' + preview + '</div></section>'
     )
-    style = '  <link rel="stylesheet" href="doodles/gallery.css?v=6">'
+    style = '  <link rel="stylesheet" href="doodles/gallery.css?v=7">'
+    script = '  <script src="doodles/gallery.js?v=1" defer></script>'
     source = homepage.read_text(encoding="utf-8")
-    source = source.replace("</head>", style + "\n</head>")
+    source = source.replace("</head>", style + "\n" + script + "\n</head>")
     source = source.replace('    <section id="contact"', section + '\n    <section id="contact"', 1)
     homepage.write_text(source, encoding="utf-8")
     print(f"Built {len(cards)} entries with {sum(len(post[2]) for post in cards)} images.")
