@@ -40,7 +40,6 @@
 
     .hero-painting { margin: 0; }
     .hero-painting img { width: 100%; height: auto; display: block; }
-    .hero-painting figcaption { margin-top: .55rem; color: var(--ink-secondary); font-size: .8rem; }
     .hero-with-painting .actions { gap: .65rem 1rem; }
     .commission-flow { margin: 0 0 1.5rem; color: var(--ink-secondary); }
 
@@ -58,13 +57,6 @@
     #color-commissions .artwork-frame img:hover { transform: none; }
     #color-commissions .slide-nav { position: static; display: flex; justify-content: end; }
     .commission-flow { max-width: 44rem; line-height: 1.85; }
-    .room-color-preview { position: relative; }
-    .hero-painting .room-color-preview img { max-height: none; }
-    .room-color-preview img + img {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(52.8% 30.4%, 81% 31.9%, 76.8% 61.3%, 48.6% 59.5%);
-    }
     .workshop-photo img { width: 100%; max-height: 32rem; object-fit: contain; }
   </style>
 </head>
@@ -106,13 +98,9 @@
           <a class="gallery-link" href="#color-commissions"><span class="zh">配色訂製</span><span class="en">Custom Colors</span></a>
         </div>
       </div>
-      <figure class="hero-painting">
-        <div class="room-color-preview">
-          <img src="images/paintings/blue-checks-1.webp" alt="藍格子裡的晴天｜暖燈書架" fetchpriority="high">
-          <img src="images/paintings/blue-checks-1.webp" alt="" aria-hidden="true">
-        </div>
-        <figcaption><span class="zh">藍格子裡的晴天 · 配色動態示意</span><span class="en">A Sunny Day in Blue Checks · Color study</span></figcaption>
-      </figure>
+      <div class="hero-painting">
+        <img src="images/paintings/blue-checks-1.webp" alt="藍格子裡的晴天｜暖燈書架" fetchpriority="high">
+      </div>
     </section>
 
     <!-- 02. Paintings — 3-Column Gallery Grid -->
@@ -222,16 +210,16 @@
         <h2 id="painting-class-heading" class="section-title"><span class="zh">壓克力配色繪畫課</span><span class="en">Acrylic Painting and Color Workshop</span></h2>
       </div>
       <p class="artwork-specs"><span class="zh">3 小時 · NT$3,500 · 材料全由陳怡準備</span><span class="en">3 hours · NT$3,500 · All materials provided</span></p>
-      <p class="zh">從《藍格子裡的晴天》或《把愛放進日常》選一個構圖，跟陳怡練習選色、調色，再用壓克力畫出自己的版本。</p>
-      <p class="en">Choose either A Sunny Day in Blue Checks or Love Every Day, then practice choosing and mixing colors with Chen Yi as you paint your own version in acrylic.</p>
+      <p class="zh">從《藍格子裡的晴天》或《把愛放進日常》選一個構圖，<br>
+        跟陳怡練習選色、調色，再用壓克力畫出自己獨創版本。可先email或私訊我安排上課時間與付款。</p>
+      <p class="en">Choose either A Sunny Day in Blue Checks or Love Every Day, then practice choosing and mixing colors with Chen Yi as you paint your own version in acrylic. Email or message me first to arrange a time and payment.</p>
       <p class="zh">地點在捷運大直站附近，確認上課後會回覆詳細地址。</p>
       <p class="en">Near Dazhi MRT Station. The exact address will be shared once the lesson is confirmed.</p>
-      <div class="actions"><a class="button primary" href="https://portaly.cc/chenyichenyi/product/CSVZK7xEN798tc7Rew0L" target="_blank" rel="noopener"><span class="zh">查看 Portaly 課程</span><span class="en">View Workshop on Portaly</span></a></div>
+      <div class="actions"><a class="button primary" href="https://portaly.cc/chenyichenyi/product/CSVZK7xEN798tc7Rew0L" target="_blank" rel="noopener"><span class="zh">線上付款</span><span class="en">Pay Online</span></a></div>
       </div>
-      <a class="workshop-photo" href="https://chenyichenyi.com/post/824001470120722432/first-time-drawing-oil-paint-at-home" target="_blank" rel="noopener">
-        <img src="https://64.media.tumblr.com/2724c00961b85e1fe570820579d0d58c/def37900756134f4-57/s2048x3072/fddfe0658b85f384fbc28cf927d0884f9f5f8ade.jpg" alt="陳怡的居家繪畫紀錄" loading="lazy">
-        <span class="zh">看看我的居家繪畫紀錄 ↗</span><span class="en">See my painting journal ↗</span>
-      </a>
+      <div class="workshop-photo">
+        <img src="images/paintings/acrylic-workshop.webp" alt="日光下的藍黃格紋畫布與顏料" width="1262" height="1498" loading="lazy">
+      </div>
     </section>
 
     <!-- Note: scripts/build-dooles.py injects <section id="dooles"> right before <section id="picturebooks" -->
@@ -648,15 +636,6 @@
     renderArtworks();
     renderCommissionReferences();
 
-    const colorLayer = document.querySelector(".room-color-preview img + img");
-    if (colorLayer && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const palettes = [45, 105, 170, 220, 300];
-      const sample = () => palettes.splice(Math.floor(Math.random() * palettes.length), 1)[0];
-      colorLayer.animate(
-        [0, sample(), sample(), sample(), 0].map(angle => ({ filter: "hue-rotate(" + angle + "deg)" })),
-        { duration: 5000, iterations: 1, easing: "ease-in-out" }
-      );
-    }
 
     languageButton.addEventListener("click", () => {
       language = language === "zh" ? "en" : "zh";
