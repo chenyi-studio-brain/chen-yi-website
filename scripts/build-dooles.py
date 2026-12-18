@@ -85,7 +85,7 @@ def card(post, prefix="", preview=False):
     timestamp = f'<time>{html.escape(date)}</time>'
     note = f'<p>{html.escape(caption)}</p>' if caption else ''
     if caption and pictures and not preview:
-        note = f'<details><summary>{timestamp} · 讀日記</summary>{note}</details>'
+        note = f'<details><summary>{timestamp}</summary>{note}</details>'
     else:
         note = timestamp + note
     return f'<article class="doodle-card"><div class="doodle-images">{pictures}</div>{note}</article>'
