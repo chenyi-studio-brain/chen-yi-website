@@ -53,6 +53,20 @@
       .hero-painting img { max-height: 40svh; object-fit: cover; object-position: center; }
     }
   </style>
+  <style>
+    #color-commissions .artwork-frame img { aspect-ratio: 1; object-fit: contain; }
+    #color-commissions .artwork-frame img:hover { transform: none; }
+    #color-commissions .slide-nav { position: static; display: flex; justify-content: end; }
+    .commission-flow { max-width: 44rem; line-height: 1.85; }
+    .room-color-preview { position: relative; }
+    .hero-painting .room-color-preview img { max-height: none; }
+    .room-color-preview img + img {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(52.8% 30.4%, 81% 31.9%, 76.8% 61.3%, 48.6% 59.5%);
+    }
+    .workshop-photo img { width: 100%; max-height: 32rem; object-fit: contain; }
+  </style>
 </head>
 <body class="lang-zh">
   <header class="site-header">
@@ -93,8 +107,11 @@
         </div>
       </div>
       <figure class="hero-painting">
-        <img src="images/paintings/afternoon-flowers-1.webp" alt="午後的小花｜日光客廳情境" fetchpriority="high">
-        <figcaption><span class="zh">午後的小花</span><span class="en">Afternoon Flowers</span></figcaption>
+        <div class="room-color-preview">
+          <img src="images/paintings/blue-checks-1.webp" alt="藍格子裡的晴天｜暖燈書架" fetchpriority="high">
+          <img src="images/paintings/blue-checks-1.webp" alt="" aria-hidden="true">
+        </div>
+        <figcaption><span class="zh">藍格子裡的晴天 · 配色動態示意</span><span class="en">A Sunny Day in Blue Checks · Color study</span></figcaption>
       </figure>
     </section>
 
@@ -130,10 +147,12 @@
           <span class="section-title-en zh" lang="en">COLOR COMMISSIONS</span>
         </h2>
       </div>
-      <p class="commission-flow">
-        <span class="zh">選擇喜歡的構圖與主色，也可以附上空間照片或色票。</span>
-        <span class="en">Choose a composition and a main color. A room photo or color swatch is welcome.</span>
-      </p>
+      <div class="commission-flow">
+
+        <p class="en">Choose a composition and a main color that feels at home in your space. You can share a room photo or a color swatch. I’ll paint a new piece by hand in your chosen palette, with its own colors and brushwork.</p>
+        <p class="zh">訂單與配色確認後，預計 7–14 個工作天完成並寄出，配送時間另計。</p>
+        <p class="en">I expect to finish and ship within 7–14 business days after we confirm your order and colors. Delivery time is additional.</p>
+      </div>
       <div class="artwork-grid-3col">
         <article class="artwork-card">
           <div data-commission-reference="blue-checks"></div>
@@ -147,10 +166,10 @@
             <span class="zh">畫布壓克力 · 22 × 27 cm</span>
             <span class="en">Acrylic on canvas · 22 × 27 cm</span>
           </p>
-          <p class="zh">喜歡這幅畫的構圖，也可以把它畫成適合你家的顏色。告訴我想要的主色，或附一張房間照片、色票作參考。我會保留格子和花的構圖，為你重新手繪一幅。每一幅的筆觸和色彩都會有一點不同。</p>
-          <p class="en">Love the composition? Choose a main color that feels at home in your space. You’re welcome to share a room photo or color swatch. I’ll keep the checks and flowers and paint a new piece by hand, with its own colors and brushwork.</p>
-          <p class="zh">請留下可聯絡的 Email。訂單與配色確認後，預計 <strong>7–14 個工作天完成並寄出</strong>，配送時間另計。</p>
-          <p class="en">Please leave an email address where I can reach you. Once we confirm your order and colors, I expect to finish and ship in <strong>7–14 business days</strong>. Delivery time is additional.</p>
+
+
+
+
           <div class="actions">
             <a class="button primary" href="https://portaly.cc/chenyichenyi/product/gyNyk3hWTtEQw7qD5Krf" target="_blank" rel="noopener"><span class="zh">前往 Portaly 訂製</span><span class="en">Order on Portaly</span></a>
             <a class="gallery-link" href="mailto:chenyichenyi.com@gmail.com?subject=%E8%97%8D%E6%A0%BC%E5%AD%90%E8%A3%A1%E7%9A%84%E6%99%B4%E5%A4%A9%20%7C%20%E9%85%8D%E8%89%B2%E8%A8%82%E8%A3%BD">
@@ -172,10 +191,10 @@
             <span class="zh">畫布壓克力 · 22 × 27 cm</span>
             <span class="en">Acrylic on canvas · 22 × 27 cm</span>
           </p>
-          <p class="zh">喜歡這幅畫的構圖，也可以把它畫成適合你家的顏色。告訴我想要的主色，或附一張房間照片、色票作參考。我會沿用花壺與花束的構圖，依你喜歡的色系重新手繪一幅。每一幅的筆觸和色彩都會有一點不同。</p>
-          <p class="en">Love the composition? Choose a main color that feels at home in your space. You’re welcome to share a room photo or color swatch. I’ll keep the pitcher and bouquet composition and paint a new piece by hand in your chosen palette.</p>
-          <p class="zh">請留下可聯絡的 Email。訂單與配色確認後，預計 <strong>7–14 個工作天完成並寄出</strong>，配送時間另計。</p>
-          <p class="en">Please leave an email address where I can reach you. Once we confirm your order and colors, I expect to finish and ship in <strong>7–14 business days</strong>. Delivery time is additional.</p>
+
+
+
+
           <div class="actions">
             <a class="button primary" href="https://portaly.cc/chenyichenyi/product/PXRyQSMcRZk2Q5YoX34s" target="_blank" rel="noopener"><span class="zh">前往 Portaly 訂製</span><span class="en">Order on Portaly</span></a>
             <a class="gallery-link" href="mailto:chenyichenyi.com@gmail.com?subject=%E6%8A%8A%E6%84%9B%E6%94%BE%E9%80%B2%E6%97%A5%E5%B8%B8%20%7C%20%E9%85%8D%E8%89%B2%E8%A8%82%E8%A3%BD&amp;body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%B4%BD%E8%A9%A2%E3%80%8A%E6%8A%8A%E6%84%9B%E6%94%BE%E9%80%B2%E6%97%A5%E5%B8%B8%E3%80%8B%E7%9A%84%E9%85%8D%E8%89%B2%E8%A8%82%E8%A3%BD%E3%80%82%0A%0A%E5%81%8F%E5%A5%BD%E7%9A%84%E4%B8%BB%E8%89%B2%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E6%90%AD%E9%85%8D%E7%9A%84%E7%A9%BA%E9%96%93%EF%BC%9A%0A">
@@ -189,15 +208,16 @@
           <div class="artwork-frame"><img src="images/paintings/afternoon-flowers-1.webp" alt="午後的小花｜日光客廳情境" loading="lazy"></div>
           <div class="artwork-meta">
             <h3 class="artwork-title"><span class="zh">午後的小花｜配色訂製</span><span class="en">Afternoon Flowers · Custom Colors</span></h3>
-            <p class="zh">沿用白花的構圖，選一個喜歡的背景色。</p>
-            <p class="en">Choose a background color for this white-flower composition.</p>
+
+
             <div class="actions"><a class="gallery-link" href="mailto:chenyichenyi.com@gmail.com?subject=%E5%8D%88%E5%BE%8C%E7%9A%84%E5%B0%8F%E8%8A%B1%EF%BD%9C%E9%85%8D%E8%89%B2%E8%A8%82%E8%A3%BD"><span class="zh">洽詢配色訂製</span><span class="en">Ask About Custom Colors</span></a></div>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="painting-class" class="gallery-section" aria-labelledby="painting-class-heading">
+    <section id="painting-class" class="gallery-section minimal-hero hero-with-painting" aria-labelledby="painting-class-heading">
+      <div class="hero-inner">
       <div class="section-bar">
         <h2 id="painting-class-heading" class="section-title"><span class="zh">壓克力配色繪畫課</span><span class="en">Acrylic Painting and Color Workshop</span></h2>
       </div>
@@ -207,6 +227,11 @@
       <p class="zh">地點在捷運大直站附近，確認上課後會回覆詳細地址。</p>
       <p class="en">Near Dazhi MRT Station. The exact address will be shared once the lesson is confirmed.</p>
       <div class="actions"><a class="button primary" href="https://portaly.cc/chenyichenyi/product/CSVZK7xEN798tc7Rew0L" target="_blank" rel="noopener"><span class="zh">查看 Portaly 課程</span><span class="en">View Workshop on Portaly</span></a></div>
+      </div>
+      <a class="workshop-photo" href="https://chenyichenyi.com/post/824001470120722432/first-time-drawing-oil-paint-at-home" target="_blank" rel="noopener">
+        <img src="https://64.media.tumblr.com/2724c00961b85e1fe570820579d0d58c/def37900756134f4-57/s2048x3072/fddfe0658b85f384fbc28cf927d0884f9f5f8ade.jpg" alt="陳怡的居家繪畫紀錄" loading="lazy">
+        <span class="zh">看看我的居家繪畫紀錄 ↗</span><span class="en">See my painting journal ↗</span>
+      </a>
     </section>
 
     <!-- Note: scripts/build-dooles.py injects <section id="dooles"> right before <section id="picturebooks" -->
@@ -575,13 +600,10 @@
         const original = artworks.find((art) => art.commissionReference === reference.dataset.commissionReference);
         if (!original) return;
 
-        const caption = document.createElement("p");
-        caption.className = "artwork-specs";
-        caption.textContent = language === "zh"
-          ? "構圖參考｜照片為已典藏原作"
-          : "Composition reference · the original has been collected";
-        const photos = [...original.photos, ...commissionSlides[reference.dataset.commissionReference]];
-        reference.replaceChildren(createArtworkFrame({ ...original, photos }, true), caption);
+        const samples = commissionSlides[reference.dataset.commissionReference];
+        const cover = samples.at(-1);
+        const photos = [cover, ...samples.slice(0, -1), ...original.photos];
+        reference.replaceChildren(createArtworkFrame({ ...original, photos }));
       });
     }
 
@@ -626,6 +648,16 @@
     renderArtworks();
     renderCommissionReferences();
 
+    const colorLayer = document.querySelector(".room-color-preview img + img");
+    if (colorLayer && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const palettes = [45, 105, 170, 220, 300];
+      const sample = () => palettes.splice(Math.floor(Math.random() * palettes.length), 1)[0];
+      colorLayer.animate(
+        [0, sample(), sample(), sample(), 0].map(angle => ({ filter: "hue-rotate(" + angle + "deg)" })),
+        { duration: 5000, iterations: 1, easing: "ease-in-out" }
+      );
+    }
+
     languageButton.addEventListener("click", () => {
       language = language === "zh" ? "en" : "zh";
       document.body.classList.toggle("lang-zh", language === "zh");
@@ -633,7 +665,7 @@
       document.documentElement.lang = language === "zh" ? "zh-Hant" : "en";
       languageButton.textContent = language === "zh" ? "EN" : "繁中";
       languageButton.lang = language === "zh" ? "en" : "zh-Hant";
-      document.querySelector(".hero-painting img").alt = language === "zh" ? "午後的小花｜日光客廳情境" : "Afternoon Flowers — Sunlit living room setting";
+      document.querySelector(".hero-painting img").alt = language === "zh" ? "藍格子裡的晴天｜暖燈書架" : "A Sunny Day in Blue Checks — Warm-lit bookshelf";
       renderArtworks();
       renderCommissionReferences();
     });
