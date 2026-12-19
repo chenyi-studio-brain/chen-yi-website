@@ -736,3 +736,18 @@ body.lang-en .hero-statement {
 @media (max-width: 560px) {
   .artwork-grid-paired { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Sticky header shadow appears over the gallery as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-scroll-shadow linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 24px;
+  }
+
+  @keyframes header-scroll-shadow {
+    from { box-shadow: 0 0 0 transparent; }
+    to { box-shadow: 0 3px 8px rgb(0 0 0 / 12%); }
+  }
+}
